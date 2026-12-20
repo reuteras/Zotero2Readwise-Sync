@@ -14,6 +14,8 @@ permissions:
 jobs:
   zotero-to-readwise-automation:
     runs-on: ubuntu-latest
+    # The Readwise and Zotero secrets live in the `readwise` environment, which only main may use.
+    environment: readwise
     steps:
       - name: 🍽️ Checkout the repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,4 +32,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: 🚀 Run Automation
-        run: zotero2readwise ${{ secrets.READWISE_TOKEN }} ${{ secrets.ZOTERO_KEY }} ${{ secrets.ZOTERO_ID }}
+        env:
+          READWISE_TOKEN: ${{ secrets.READWISE_TOKEN }}
+          ZOTERO_KEY: ${{ secrets.ZOTERO_KEY }}
+          ZOTERO_ID: ${{ secrets.ZOTERO_ID }}
+        run: zotero2readwise "$READWISE_TOKEN" "$ZOTERO_KEY" "$ZOTERO_ID"
