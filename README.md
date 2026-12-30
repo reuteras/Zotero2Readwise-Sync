@@ -54,3 +54,11 @@ This will run the automation immediately and won't impact your scheduled automat
 
 # Note
 *Keep in mind that GitHub Actions may run the scheduled automation with some delay (sometimes with one-hour delay!).*
+
+# Tests
+The tests run the pinned packages against a local stand-in for Zotero and Readwise, so no tokens are needed:
+```shell
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+They also run on every pull request. Dependabot updates of GitHub Actions are merged automatically when the checks pass.
